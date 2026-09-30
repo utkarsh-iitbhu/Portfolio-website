@@ -5,6 +5,11 @@
  */
 export const faq: { question: string; answer: string }[] = [
   {
+    question: "What is Utkarsh doing now?",
+    answer:
+      "He's an AI engineer at RemoteDesk (since June 2026) and the technical lead for Efforti, a multi-tenant agentic B2B SaaS platform.",
+  },
+  {
     question: "How can I contact Utkarsh?",
     answer:
       "Email utkarsh.bhuiit@gmail.com or message him on LinkedIn (linkedin.com/in/utkarshkumarsahu).",

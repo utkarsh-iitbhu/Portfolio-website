@@ -12,6 +12,13 @@ export const education: EducationEntry[] = [
 
 export const highlights: Highlight[] = [
   {
+    slug: "umeed",
+    title: "ML and AI instructor, Umeed Foundation",
+    detail:
+      "Led a 15-day hands-on programme for college students covering Python, machine learning, deep learning, NLP, computer vision and applied statistics.",
+    link: "https://drive.google.com/file/d/14tUIUmUFe_0JJeBbgc5iS_Qd3yf4LN15/view?usp=sharing",
+  },
+  {
     slug: "python-talk",
     title: "Intro to Python, live for GDSC",
     detail:
@@ -41,65 +48,64 @@ export const highlights: Highlight[] = [
 
 export const skills: SkillGroup[] = [
   {
-    name: "LLMs and agents",
+    name: "AI and agents",
     items: [
+      "LLMs",
+      "Agents",
       "RAG",
       "LangChain",
       "Google ADK",
-      "Pinecone",
-      "pgvector",
+      "Claude",
       "OpenAI and Azure OpenAI",
-      "Anthropic",
       "Gemini",
-      "LoRA and PEFT fine-tuning",
-      "Hugging Face",
+      "pgvector, Pinecone and Milvus",
+      "PEFT and SFT fine-tuning",
     ],
   },
   {
-    name: "Backend",
+    name: "Backend and architecture",
     items: [
       "Python",
+      "Django and DRF",
       "FastAPI",
-      "Celery",
-      "RabbitMQ",
-      "Redis",
+      "Celery and Redis",
       "PostgreSQL",
-      "MongoDB",
-      "Node.js and Express",
-      "Django",
-      "Flask",
+      "System design (HLD and LLD)",
+      "Multi-tenant SaaS",
+      "Distributed systems",
+      "AppSec",
+      "Stripe",
     ],
   },
   {
     name: "Infrastructure",
     items: [
       "Docker",
-      "Kubernetes (AKS)",
-      "GitHub Actions",
+      "Kubernetes",
+      "GitLab CI and GitHub Actions",
+      "GCP",
       "Azure",
-      "AWS (EC2, S3)",
+      "AWS",
+      "Grafana and Loki",
       "Nginx",
-      "MinIO",
-      "PM2",
     ],
   },
   {
     name: "Data and ML",
     items: [
-      "dbt",
-      "Snowflake",
       "SQL",
+      "PySpark",
+      "dbt and Snowflake",
       "PyTorch",
       "TensorFlow",
       "scikit-learn",
       "XGBoost",
       "YOLO",
       "MLflow",
-      "DVC",
     ],
   },
   {
-    name: "Frontend",
-    items: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Streamlit"],
+    name: "Also",
+    items: ["C++", "TypeScript", "Next.js", "React", "pytest", "Streamlit"],
   },
 ];

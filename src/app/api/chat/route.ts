@@ -6,6 +6,7 @@ import {
   toUIMessageStream,
   type UIMessage,
 } from "ai";
+import { openai } from "@ai-sdk/openai";
 import { buildInstructions } from "@/lib/knowledge";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { profile } from "@/content/profile";
@@ -13,12 +14,49 @@ import { profile } from "@/content/profile";
 export const maxDuration = 30;
 
 /** Any AI Gateway model id. Haiku is fast and cheap enough for a portfolio. */
-const MODEL = process.env.CHAT_MODEL ?? "anthropic/claude-haiku-4.5";
+const GATEWAY_MODEL = process.env.CHAT_MODEL ?? "anthropic/claude-haiku-4.5";
+/** Used when only an OpenAI key is configured. */
+const OPENAI_MODEL = process.env.OPENAI_CHAT_MODEL ?? "gpt-4.1-mini";
+
+/**
+ * Pick a model from whichever credentials are configured:
+ * an AI Gateway key, then an OpenAI key, then the gateway's OIDC token on Vercel.
+ */
+function pickModel() {
+  if (process.env.AI_GATEWAY_API_KEY) return GATEWAY_MODEL;
+  if (process.env.OPENAI_API_KEY) return openai(OPENAI_MODEL);
+  if (process.env.VERCEL) return GATEWAY_MODEL;
+  return null;
+}
 
 const MAX_MESSAGES = 10;
 const MAX_CHARS = 800;
 
 const instructions = buildInstructions();
+
+const NOT_SET_UP = `The assistant isn't set up yet. Email ${profile.email} instead.`;
+
+/**
+ * Turn a model error into something a visitor can read. The details go to
+ * the function logs; the visitor only learns whether it's a setup problem.
+ */
+function visitorError(error: unknown) {
+  // Retried calls wrap the last failure.
+  const cause =
+    error && typeof error === "object" && "lastError" in error
+      ? (error as { lastError: unknown }).lastError
+      : error;
+  const name = cause instanceof Error ? cause.name : "";
+  const status = (cause as { statusCode?: number } | null)?.statusCode;
+  console.error("[chat]", name || "error", status ?? "", cause);
+
+  if (name === "GatewayAuthenticationError" || status === 401)
+    return NOT_SET_UP;
+  if (name === "GatewayRateLimitError" || status === 429) {
+    return `The assistant is busy. Try again in a minute, or email ${profile.email}.`;
+  }
+  return `The assistant can't answer right now. Email ${profile.email} instead.`;
+}
 
 function textResponse(message: string, status: number, headers?: HeadersInit) {
   return new Response(message, {
@@ -53,14 +91,8 @@ export async function POST(req: Request) {
     return textResponse("Requests from other sites aren't allowed.", 403);
   }
 
-  // Locally, a key is required. On Vercel, the AI Gateway can also
-  // authenticate with the project's OIDC token.
-  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL) {
-    return textResponse(
-      `The assistant isn't set up yet. Email ${profile.email} instead.`,
-      503,
-    );
-  }
+  const model = pickModel();
+  if (!model) return textResponse(NOT_SET_UP, 503);
 
   const ip =
     req.headers.get("x-real-ip") ??
@@ -92,7 +124,7 @@ export async function POST(req: Request) {
   }
 
   const result = streamText({
-    model: MODEL,
+    model,
     instructions,
     messages: await convertToModelMessages(messages),
     maxOutputTokens: 500,
@@ -101,12 +133,6 @@ export async function POST(req: Request) {
   });
 
   return createUIMessageStreamResponse({
-    stream: toUIMessageStream({
-      stream: result.stream,
-      onError: (error) => {
-        console.error("[chat]", error);
-        return `The assistant can't answer right now. Email ${profile.email} instead.`;
-      },
-    }),
+    stream: toUIMessageStream({ stream: result.stream, onError: visitorError }),
   });
 }

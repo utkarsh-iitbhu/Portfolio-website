@@ -2,10 +2,10 @@ import type { UIMessage } from "ai";
 import { profile } from "@/content/profile";
 
 export const suggestions = [
-  "What did Utkarsh build for Zodiaq?",
-  "Has he deployed anything on Kubernetes?",
-  "Which LLM providers has he worked with?",
-  "How do I get in touch?",
+  "What does Utkarsh work on?",
+  "What has he built with AI agents?",
+  "Which projects should I look at first?",
+  "How can I get in touch?",
 ];
 
 export function messageText(message: UIMessage | undefined) {

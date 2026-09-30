@@ -125,7 +125,7 @@ export default async function ProjectPage(props: PageProps<"/work/[slug]">) {
 
           <section>
             <h2 className="font-semiwide text-[1.3125rem] font-semibold">
-              What I built
+              {project.kind === "team" ? "What we built" : "What I built"}
             </h2>
             <ul className="mt-4 list-disc space-y-2.5 pl-5 text-paper marker:text-faint">
               {project.built.map((item) => (
