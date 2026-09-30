@@ -6,15 +6,16 @@ export const experience: Role[] = [
     slug: "freelance",
     org: "Freelance",
     title: "AI & backend engineer",
-    period: "2025 – now",
+    period: "2024 – now",
     location: "Remote",
     summary:
       "LLM pipelines, backend services and deployments for early-stage products.",
     points: [
       "Zodiaq: built an astrology API whose Celery workers run parallel LLM stages on Azure OpenAI, and deployed it on Azure Kubernetes with autoscaling and GitHub Actions.",
-      "Kuzushi Labs: deployed AIScribe (FastAPI, Celery, Redis, MinIO, Nginx), connected it to the Kintone CRM through webhooks, and built role-based access, prompt templates and ingestion for a catalogue admin.",
+      "Kuzushi Labs: deployed AIScribe (FastAPI, Celery, Redis, MinIO, Nginx) and connected it to the Kintone CRM through webhooks. Built the backend of a plywood catalogue with CLIP image search, Whisper voice notes and LLM-extracted product details, plus most of its admin app.",
       "RememberMyContext: wrote the encrypted, versioned context API in FastAPI and the Chrome extension that inserts context into ChatGPT, Claude and Gemini.",
       "Legal-tech startup: added document translation, agreement drafting and API docs to an Express and LangChain backend.",
+      "Upwork client: extracted licensor and licensee data from license agreements with OCR, BERT and LLM prompts, and matched the companies to FDA product approvals.",
     ],
     stack: [
       "FastAPI",
@@ -22,6 +23,7 @@ export const experience: Role[] = [
       "Kubernetes",
       "Azure",
       "PostgreSQL",
+      "pgvector",
       "LangChain",
       "Next.js",
     ],

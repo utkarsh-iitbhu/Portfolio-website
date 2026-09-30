@@ -7,7 +7,7 @@
  * the URL for a project page (/work/<slug>).
  */
 
-export type ProjectKind = "client" | "product" | "personal" | "team";
+export type ProjectKind = "client" | "work" | "product" | "personal" | "team";
 
 export type Tag =
   | "LLMs"
