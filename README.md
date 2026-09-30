@@ -4,6 +4,8 @@ Portfolio of Utkarsh Kumar Sahu, AI & backend engineer. Built with Next.js 16, R
 
 ## Run it locally
 
+Needs Node.js 22 or newer (`.nvmrc` pins 24, so `nvm use` picks it up).
+
 ```bash
 npm install
 cp .env.example .env.local   # add AI_GATEWAY_API_KEY to try the assistant
