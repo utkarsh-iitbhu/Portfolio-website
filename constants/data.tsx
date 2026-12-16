@@ -642,7 +642,7 @@ export const experience = [
     id: 1,
     company: 'RemoteDesk',
     title: 'Founding AI Engineer',
-    location: 'Remote',
+    location: 'New York, USA · Remote',
     points: [
       'Co-built the AI brain of a multi-tenant SaaS for company leaders, used by 500+ active users at 4 paying customers.',
       'Engineered the LangChain agent runtime running millions of LLM tokens a month with fail-closed cost guardrails; own architecture across a 4-service backend.',
@@ -680,7 +680,7 @@ export const experience = [
     id: 3,
     company: 'Scale AI',
     title: 'AI Trainer',
-    location: 'Remote',
+    location: 'San Francisco, USA · Remote',
     points: [
       'Wrote and ranked RLHF training data and prompts to improve LLM chatbot accuracy and helpfulness.',
       'Reviewed model responses against quality guidelines, using prompt engineering to find and fix failures.',
@@ -696,7 +696,7 @@ export const experience = [
     id: 4,
     company: 'Publicis Sapient',
     title: 'Data Scientist Intern',
-    location: 'Bangalore, India',
+    location: 'Bangalore, India · Remote',
     points: [
       'Built clustering and PuLP optimization models to choose warehouse facility locations, improving the delivery chain by 3.1%.',
       'Deployed as Docker service pods on an AWS Kubernetes cluster, increasing efficiency by 2.1%.',
@@ -712,7 +712,7 @@ export const experience = [
     id: 5,
     company: 'TMLC',
     title: 'Deep Learning Intern',
-    location: 'Pune, India',
+    location: 'Pune, India · Remote',
     points: [
       'Trained YOLOv5, v7 and v8 detectors and raised accuracy 7.8% with feature pyramid networks.',
       'Processed 100+ CCTV streams, built Streamlit dashboards and improved inference by 80 fps on AWS EC2.',
@@ -728,7 +728,7 @@ export const experience = [
     id: 6,
     company: 'Univ.AI',
     title: 'Machine Learning Intern',
-    location: 'Mumbai, India',
+    location: 'Mumbai, India · Remote',
     points: [
       'Scraped and built a phone-sales dataset and reached a forecasting MAPE of 0.029.',
       'Benchmarked statistical, LSTM, ARIMA and XGBoost forecasting models; co-organized an ML hackathon for 250+ students.',
