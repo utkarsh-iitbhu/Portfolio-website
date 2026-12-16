@@ -787,3 +787,24 @@ export const skills = [
   { id: 34, name: 'MySQL', img: '/images/skills/mysql.svg' },
   { id: 35, name: 'Git', img: '/images/skills/git.svg' },
 ];
+
+// Capability tags for the projects filter. Derived from each project's own title,
+// description and stack, so no project is tagged with something it does not mention.
+export const capabilities = [
+  { key: 'agents', label: 'Agents', pattern: /\bagent|multi-agent|google adk|\bmcp\b|langgraph|tool calling/i },
+  { key: 'llm', label: 'LLMs and NLP', pattern: /\bllms?\b|openai|langchain|gpt|claude|gemini|\bbert\b|roberta|\bnlp\b|sentiment|tweets|spam|language model|chatbot/i },
+  { key: 'rag', label: 'RAG and retrieval', pattern: /\brag\b|retriev|pinecone|pgvector|embedding|vector (db|database|search|store)|nl2sql|text-to-sql|semantic search/i },
+  { key: 'vision', label: 'Vision and multimodal', pattern: /yolo|vision|qwen-vl|\bocr\b|image|diffusion|dall|depth|segmentation|u-net|object detection|crack detection|cnn|\bvae\b|\bgan\b|stability ai/i },
+  { key: 'voice', label: 'Voice', pattern: /whisper|transcri|audio|voice/i },
+  { key: 'finetuning', label: 'Fine-tuning', pattern: /fine-tun|peft|lora|\bsft\b/i },
+  { key: 'mlops', label: 'MLOps', pattern: /mlops|mlflow|\bdvc\b|ci\/cd|evidently|drift|github actions|pipeline automation|production-grade|production ml/i },
+  { key: 'backend', label: 'Backend', pattern: /fastapi|django|flask|celery|postgres|node\.js|express|rest api|redis|rabbitmq|neo4j|backend|mongodb|dbt|teradata/i },
+  { key: 'classical', label: 'Classical ML', pattern: /regression|xgboost|random forest|\bsvm\b|support vector|knn|nearest|decision tree|scikit|recommender|clustering|logistic/i },
+] as const;
+
+export type CapabilityKey = (typeof capabilities)[number]['key'];
+
+export const projectCapabilities = (p: ProjectItem): CapabilityKey[] => {
+  const text = `${p.title} ${p.description} ${p.stack.join(' ')}`;
+  return capabilities.filter((c) => c.pattern.test(text)).map((c) => c.key);
+};

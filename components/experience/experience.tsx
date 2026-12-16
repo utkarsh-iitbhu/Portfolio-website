@@ -30,20 +30,20 @@ const Experience = () => {
   }, []);
 
   return (
-    <section className="relative h-full">
+    <section id="experience" className="relative h-full scroll-mt-24">
       <div className="grid grid-cols-1 sm:grid-cols-3 justify-between gap-5 relative">
         <div className="h-full relative">
-          <h1
+          <h2
             ref={titleRef}
             className={`hidden sm:block ${
               stickyTitle ? 'sticky top-1/3' : ''
             } ${title()}`}
           >
             Work Experience
-          </h1>
+          </h2>
 
           {/* Mobile */}
-          <h1 className={`${title()} sm:hidden block`}>Work Experience</h1>
+          <p aria-hidden="true" className={`${title()} sm:hidden block`}>Work Experience</p>
         </div>
         <div className="flex flex-col col-span-2">
           {experience.map((item, i) => (

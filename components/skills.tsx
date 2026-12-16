@@ -4,7 +4,7 @@ import { skillGroups } from '@/constants/data';
 
 const Skills = () => {
   return (
-    <section className="flex flex-col gap-8">
+    <section id="skills" className="flex flex-col gap-8 scroll-mt-24">
       <h2 className={title()}>Skills</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {skillGroups.map((g) => (

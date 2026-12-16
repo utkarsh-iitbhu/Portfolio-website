@@ -9,9 +9,9 @@ const ProjectsSection = () => {
     .map((id) => projects.find((p) => p.id === id))
     .filter((p): p is (typeof projects)[number] => !!p);
   return (
-    <div className="flex flex-col gap-8 w-full">
+    <section id="projects" className="flex flex-col gap-8 w-full scroll-mt-24">
       <div className="flex justify-start gap-8 items-center">
-        <h1 className={title()}>Notable Projects</h1>
+        <h2 className={title()}>Notable Projects</h2>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {featured.map((project) => (
@@ -21,7 +21,7 @@ const ProjectsSection = () => {
       <Button as={NextLink} href="/projects" className="w-1/2 sm:w-1/4 mx-auto">
         All {projects.length} projects
       </Button>
-    </div>
+    </section>
   );
 };
 

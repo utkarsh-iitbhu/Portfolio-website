@@ -37,10 +37,10 @@ const ExperienceCard: React.FC<{ experience: Experience; isLast?: boolean }> = (
             />
             <div className="flex justify-between w-full gap-4">
               <div>
-                <h1 className="text-lg font-semibold">{experience.company}</h1>
-                <h3 className="text-sm text-neutral-800 dark:text-neutral-200">
+                <h3 className="text-lg font-semibold">{experience.company}</h3>
+                <p className="text-sm text-neutral-800 dark:text-neutral-200">
                   {experience.title}
-                </h3>
+                </p>
               </div>
               <p className="text-sm text-neutral-800 dark:text-neutral-200 text-right">
                 {experience.location}

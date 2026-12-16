@@ -16,7 +16,7 @@ const Hero = () => {
         />
         <div className="flex flex-col">
           <h1 className={title()}>Utkarsh Kumar Sahu</h1>
-          <h3 className={subtitle()}>Founding AI Engineer</h3>
+          <p className={subtitle()}>Founding AI Engineer · IIT (BHU) Varanasi</p>
         </div>
         <div className="flex flex-col gap-4">
           <p>
@@ -37,10 +37,10 @@ const Hero = () => {
           </p>
         </div>
         <div className="flex flex-wrap gap-4">
-          <Link isExternal href="/resume.pdf">
+          <Link isExternal href="/resume.pdf" aria-label="Open resume (PDF)" title="Open resume (PDF)">
             <Code size="md">!pip install @resume</Code>
           </Link>
-          <Link isExternal href="mailto:utkarsh.bhuiit@gmail.com">
+          <Link href="mailto:utkarsh.bhuiit@gmail.com" aria-label="Email Utkarsh" title="Email utkarsh.bhuiit@gmail.com">
             <Code size="md">$ python mail</Code>
           </Link>
         </div>

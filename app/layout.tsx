@@ -14,6 +14,22 @@ export const metadata: Metadata = {
     template: `%s - ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  metadataBase: new URL(siteConfig.url),
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | Founding AI Engineer`,
+    description: siteConfig.description,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: siteConfig.name }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${siteConfig.name} | Founding AI Engineer`,
+    description: siteConfig.description,
+    images: ['/og.png'],
+  },
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: 'white' },
     { media: '(prefers-color-scheme: dark)', color: 'black' },
@@ -25,6 +41,17 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteConfig.name,
+  url: siteConfig.url,
+  jobTitle: 'Founding AI Engineer',
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology (BHU) Varanasi' },
+  email: 'mailto:utkarsh.bhuiit@gmail.com',
+  sameAs: [siteConfig.links.github, siteConfig.links.discord],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -32,7 +59,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head />
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
       <body
         className={clsx(
           'min-h-screen bg-background font-sans antialiased',
