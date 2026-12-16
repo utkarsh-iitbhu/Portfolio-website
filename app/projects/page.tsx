@@ -1,56 +1,62 @@
 import { subtitle, title } from '@/components/common/primitives';
 import ProjectCard from '@/components/projects/projectCard';
-import { projects } from '@/constants/data';
-import { Card, CardBody } from '@nextui-org/card';
+import { notableIds, projects, ProjectCategory, ProjectItem } from '@/constants/data';
 import { Spacer } from '@nextui-org/spacer';
-import { Tabs, Tab } from '@nextui-org/tabs';
+
+const rank = (p: ProjectItem) => {
+  const i = notableIds.indexOf(p.id);
+  return i === -1 ? notableIds.length : i;
+};
+
+const sections: { key: ProjectCategory; heading: string; blurb: string }[] = [
+  {
+    key: 'client',
+    heading: 'Client and freelance work',
+    blurb: 'Products I designed and built end to end for clients, from AI platforms to data migrations.',
+  },
+  {
+    key: 'project',
+    heading: 'All projects',
+    blurb: 'Agents, fine-tuning, RAG, MLOps, research and talks, starting with the projects on my resume.',
+  },
+  {
+    key: 'foundation',
+    heading: 'Foundations',
+    blurb: 'Where it started: the models, pipelines and hackathon builds from 2021 onward.',
+  },
+];
 
 export default function ProjectPage() {
   return (
     <div className="flex flex-col space-y-5 w-full">
-      <h1 className={title()}>My Works</h1>
+      <h1 className={title()}>My Work</h1>
       <h3 className={subtitle()}>
-        A showcase of my work, that highlights my skillset, curiosity and journey.
+        {projects.length} projects across client work, AI systems and research.
       </h3>
+      {sections.map((s) => {
+        const items = projects
+          .map((p, i) => ({ p, i }))
+          .filter(({ p }) => p.category === s.key)
+          .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+          .map(({ p }) => p);
+        return (
+          <section key={s.key} className="flex flex-col gap-4 pt-8">
+            <div>
+              <h2 className="text-2xl font-semibold">
+                {s.heading}{' '}
+                <span className="text-neutral-500 text-lg font-normal">({items.length})</span>
+              </h2>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{s.blurb}</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
+              {items.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
       <Spacer y={8} />
-      {/* <div className="flex w-full flex-col">
-        <Tabs aria-label="Options">
-          <Tab key="photos" title="Photos">
-            <Card>
-              <CardBody>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat.
-              </CardBody>
-            </Card>
-          </Tab>
-          <Tab key="music" title="Music">
-            <Card>
-              <CardBody>
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
-                dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur.
-              </CardBody>
-            </Card>
-          </Tab>
-          <Tab key="videos" title="Videos">
-            <Card>
-              <CardBody>
-                Excepteur sint occaecat cupidatat non proident, sunt in culpa
-                qui officia deserunt mollit anim id est laborum.
-              </CardBody>
-            </Card>
-          </Tab>
-        </Tabs>
-      </div> */}
-      <Spacer y={8} />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
     </div>
   );
 }

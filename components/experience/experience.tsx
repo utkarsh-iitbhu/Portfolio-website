@@ -46,8 +46,12 @@ const Experience = () => {
           <h1 className={`${title()} sm:hidden block`}>Work Experience</h1>
         </div>
         <div className="flex flex-col col-span-2">
-          {experience.map((experience) => (
-            <ExperienceCard experience={experience} key={experience.id} />
+          {experience.map((item, i) => (
+            <ExperienceCard
+              experience={item}
+              key={item.id}
+              isLast={i === experience.length - 1}
+            />
           ))}
         </div>
       </div>

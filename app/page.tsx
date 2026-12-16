@@ -6,6 +6,7 @@ import { skills } from '@/constants/data';
 import Education from '@/components/education';
 import ProjectsSection from '@/components/projects/project';
 import Hero from '@/components/hero';
+import Skills from '@/components/skills';
 
 export default function Home() {
   return (
@@ -18,12 +19,13 @@ export default function Home() {
             key={skill.id}
             className="flex justify-center items-center gap-2 mr-8"
           >
-            <div className="bg-white rounded-2xl w-12 h-12 flex items-center justify-center">
+            <div className="bg-zinc-900 border border-zinc-700 rounded-2xl w-12 h-12 flex items-center justify-center">
               <Image
                 src={skill.img}
                 alt={skill.name}
-                width={skill.id === 4 ? 18 : 40}
-                height={40}
+                width={28}
+                height={28}
+                radius="none"
               />
             </div>
             <h1 className="text-lg font-semibold">{skill.name}</h1>
@@ -34,6 +36,8 @@ export default function Home() {
       <Experience />
       <Spacer y={24} />
       <ProjectsSection />
+      <Spacer y={24} />
+      <Skills />
       <Spacer y={24} />
       <Education />
       <Spacer y={10} />

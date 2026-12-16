@@ -2,38 +2,61 @@ import { Image } from '@nextui-org/image';
 import { subtitle, title } from './common/primitives';
 import { Link } from '@nextui-org/link';
 import { Code } from '@nextui-org/code';
+import { stats } from '@/constants/data';
 
 const Hero = () => {
   return (
-    <div className="flex flex-col space-y-8 sm:w-3/4">
-      <Image
-        isZoomed
-        width={150}
-        alt="NextUI Fruit Image with Zoom"
-        src="/images/profile.jpeg"
-      />
-      <div className="flex flex-col">
-        <h1 className={title()}>Utkarsh Kumar Sahu</h1>
-        <h3 className={subtitle()}>Data Scientist</h3>
+    <div className="flex flex-col space-y-8">
+      <div className="flex flex-col space-y-8 sm:w-3/4">
+        <Image
+          isZoomed
+          width={150}
+          alt="Utkarsh Kumar Sahu"
+          src="/images/profile.jpeg"
+        />
+        <div className="flex flex-col">
+          <h1 className={title()}>Utkarsh Kumar Sahu</h1>
+          <h3 className={subtitle()}>Founding AI Engineer</h3>
+        </div>
+        <div className="flex flex-col gap-4">
+          <p>
+            I build agentic AI systems and the backend that runs them. I design
+            multi-agent workflows with tool calling, MCP and context engineering
+            that give agents a live memory of the business, and I run them in
+            production with LLMOps: evaluation, guardrails, token cost control
+            and observability.
+          </p>
+          <p>
+            I am grounded in system design for multi-tenant, distributed
+            backends on Python, FastAPI, PostgreSQL, Docker and Kubernetes.
+            Today I am a founding AI engineer at RemoteDesk, building the AI
+            brain behind efforti.ai. Before that I was a senior associate data
+            scientist at Publicis Sapient, working on NL2SQL, RAG and generative
+            AI, and I have built products for clients from document
+            intelligence to voice insights platforms.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-4">
+          <Link isExternal href="/resume.pdf">
+            <Code size="md">!pip install @resume</Code>
+          </Link>
+          <Link isExternal href="mailto:utkarsh.bhuiit@gmail.com">
+            <Code size="md">$ python mail</Code>
+          </Link>
+        </div>
       </div>
-      <div>
-        <p>
-          
-        I am a passionate Data Scientist and Deep Learning Engineer with a strong foundation in machine learning, artificial intelligence, and advanced modeling techniques. My experience spans across developing and deploying sophisticated AI solutions, optimizing complex systems, and implementing state-of-the-art models in domains such as object detection, time series analysis, and natural language processing. I have a deep understanding of tools and frameworks like TensorFlow, PyTorch, and Langchain, and have worked with Docker, Kubernetes, and AWS for efficient deployment. My work also includes hands-on experience with large language models and generative adversarial networks, demonstrating my versatility and commitment to pushing the boundaries of technology.
-        </p>
-        <br />
-        <p className="hidden sm:block">
-          I am a team player with strong communication and collaboration skills.
-          I am passionate about using technology to solve real-world problems.
-        </p>
-      </div>
-      <div className="flex gap-4">
-        <Link isExternal href="/resume.pdf">
-          <Code size="md">!pip install @resume</Code>
-        </Link>
-        <Link isExternal href="mailto:utkarsh.bhuiit@gmail.com">
-          <Code size="md">$ python mail</Code>
-        </Link>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+        {stats.map((s) => (
+          <div
+            key={s.label}
+            className="rounded-2xl border border-neutral-300 dark:border-neutral-800 p-5"
+          >
+            <p className="text-3xl sm:text-4xl font-bold">{s.value}</p>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+              {s.label}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   );

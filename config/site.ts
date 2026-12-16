@@ -2,7 +2,7 @@ export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
 	name: "Utkarsh Kumar Sahu",
-	description: "Make beautiful websites regardless of your design experience.",
+	description: "Utkarsh Kumar Sahu, Founding AI Engineer. I build agentic AI systems and the backend that runs them.",
 	navItems: [
 		{
 			label: "Home",

@@ -1,23 +1,25 @@
-import { projects } from '@/constants/data';
+import { notableIds, projects } from '@/constants/data';
 import ProjectCard from './projectCard';
 import { title } from '../common/primitives';
 import { Button } from '@nextui-org/button';
 import NextLink from 'next/link';
 
 const ProjectsSection = () => {
+  const featured = notableIds
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is (typeof projects)[number] => !!p);
   return (
     <div className="flex flex-col gap-8 w-full">
       <div className="flex justify-start gap-8 items-center">
         <h1 className={title()}>Notable Projects</h1>
       </div>
-      <div className="flex flex-wrap gap-4 sm:gap-8">
-        {projects.map((project) => {
-          if (project.id <= 3)
-            return <ProjectCard project={project} key={project.id} />;
-        })}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {featured.map((project) => (
+          <ProjectCard project={project} key={project.id} />
+        ))}
       </div>
       <Button as={NextLink} href="/projects" className="w-1/2 sm:w-1/4 mx-auto">
-        More Projects
+        All {projects.length} projects
       </Button>
     </div>
   );

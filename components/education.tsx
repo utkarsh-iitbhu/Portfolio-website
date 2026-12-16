@@ -13,12 +13,12 @@ const Education = () => {
           className="p-2 border border-neutral-300 dark:border-none"
         >
           <CardHeader className="flex gap-4">
-            <Image src="/images/iitbhulogo.png" alt="iitbhu" width={40} />
+            <Image src="/images/iitbhulogo.png" alt="iitbhu" width={40} className="grayscale" />
             <div>
               <h1 className="font-semibold">
-                Indian Institute Of Technology (B.H.U.), Varanasi
+                Indian Institute of Technology (BHU) Varanasi
               </h1>
-              <h2 className="text-sm">B.Tech. in Ceramic Engineering with 8.17 CGPA</h2>
+              <h2 className="text-sm">Bachelor of Technology, CGPA 8.17</h2>
             </div>
           </CardHeader>
           <Divider />
@@ -29,7 +29,7 @@ const Education = () => {
           className="p-2 border border-neutral-300 dark:border-none"
         >
           <CardHeader className="flex gap-4">
-            <Image src="/images/mkvviv.jpg" alt="iitbhu" width={40} />
+            <Image src="/images/mkvviv.jpg" alt="iitbhu" width={40} className="grayscale" />
             <div>
               <h1 className="font-semibold">MKVVIV</h1>
               <h2 className="text-sm">Completed Intermediate Education with 87%</h2>
@@ -37,7 +37,7 @@ const Education = () => {
           </CardHeader>
 
           <CardHeader className="flex gap-4">
-            <Image src="/images/ryan.jpg" alt="iitbhu" width={40} />
+            <Image src="/images/ryan.jpg" alt="iitbhu" width={40} className="grayscale" />
             <div>
               <h1 className="font-semibold">Ryan International School</h1>
               <h2 className="text-sm">Completed Secondary Education with 90%</h2>

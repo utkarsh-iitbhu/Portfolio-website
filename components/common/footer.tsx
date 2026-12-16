@@ -32,8 +32,8 @@ const Footer = () => {
           ))}
         </ul>
         <p className="flex items-center text-sm">
-          Copywrite @2024 | Built with{' '}
-          <HeartFilledIcon color="#ED2B2A" size={20} /> by Utkarsh
+          © {new Date().getFullYear()} Utkarsh Kumar Sahu | Built with{' '}
+          <HeartFilledIcon color="#e4e4e7" size={20} />
         </p>
       </div>
     </footer>
