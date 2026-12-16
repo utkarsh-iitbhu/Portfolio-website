@@ -642,7 +642,7 @@ export const experience = [
     id: 1,
     company: 'RemoteDesk',
     title: 'Founding AI Engineer',
-    location: 'India',
+    location: 'Remote',
     points: [
       'Co-built the AI brain of a multi-tenant SaaS for company leaders, used by 500+ active users at 4 paying customers.',
       'Engineered the LangChain agent runtime running millions of LLM tokens a month with fail-closed cost guardrails; own architecture across a 4-service backend.',
@@ -651,7 +651,7 @@ export const experience = [
       'Built the memory layer: Claude Haiku turns every conversation into summaries, commitments and blockers, lifting AI check-in adoption 21%.',
       'Cut PostgreSQL search latency 93% (407 to 27 ms) and CI test time 67% (14.5 to 4.8 min).',
     ],
-    startDate: 'Jun 2026',
+    startDate: 'Jul 2026',
     endDate: 'Present',
     img: '/images/efforti.svg',
     link: 'https://efforti.ai',
@@ -662,7 +662,7 @@ export const experience = [
     id: 2,
     company: 'Publicis Sapient',
     title: 'Senior Associate Data Scientist',
-    location: 'India',
+    location: 'Bangalore, India',
     points: [
       'Led NL2SQL for a CPG client with graph-based joins, hybrid vector retrieval, LLM orchestration and human feedback, lifting execution accuracy on BIRD by 6.7% (relative).',
       'Built 15+ REST API endpoints for audience segmentation and a Python SDK with 10+ connectors, deployed on Kubernetes with GitLab CI/CD.',
@@ -695,7 +695,7 @@ export const experience = [
   {
     id: 4,
     company: 'Publicis Sapient',
-    title: 'Data Science Intern',
+    title: 'Data Scientist Intern',
     location: 'Bangalore, India',
     points: [
       'Built clustering and PuLP optimization models to choose warehouse facility locations, improving the delivery chain by 3.1%.',
@@ -718,7 +718,7 @@ export const experience = [
       'Processed 100+ CCTV streams, built Streamlit dashboards and improved inference by 80 fps on AWS EC2.',
     ],
     startDate: 'Dec 2022',
-    endDate: 'Feb 2023',
+    endDate: 'Jan 2023',
     img: '/images/themlco.jpg',
     link: 'https://drive.google.com/file/d/16fut2WEceDPIY6uvlw9Mbz1bqGljeW6E/view?usp=sharing',
     label: 'certificate',
