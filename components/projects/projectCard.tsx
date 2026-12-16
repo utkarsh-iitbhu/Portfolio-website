@@ -24,7 +24,7 @@ const ProjectCard: React.FC<{ project: ProjectItem }> = ({ project }) => {
         />
         <div className="flex flex-col">
           <h3 className="text-md font-semibold leading-tight">{project.title}</h3>
-          <p className="text-xs text-neutral-500 mt-1">{project.period}</p>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">{project.period}</p>
         </div>
       </CardHeader>
       <CardBody className="px-5 flex flex-col gap-4">

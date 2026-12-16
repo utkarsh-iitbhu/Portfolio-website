@@ -45,8 +45,7 @@ export const Navbar = () => {
           </NextLink>
         </NavbarBrand>
       </NavbarContent>
-      <NavbarContent justify="center">
-        <ul className="hidden lg:flex gap-4 items-center justify-start ml-2">
+      <NavbarContent justify="center" className="hidden lg:flex gap-4">
           {siteConfig.navItems.map((item) => (
             <NavbarItem key={item.href}>
               <NextLink
@@ -64,16 +63,17 @@ export const Navbar = () => {
               </NextLink>
             </NavbarItem>
           ))}
-          <Button
-            size="sm"
-            as={Link}
-            isExternal
-            href="/resume.pdf"
-            endContent={<DownloadIcon size={16} className="text-default-500" />}
-          >
-            Resume
-          </Button>
-        </ul>
+          <NavbarItem>
+            <Button
+              size="sm"
+              as={Link}
+              isExternal
+              href="/resume.pdf"
+              endContent={<DownloadIcon size={16} className="text-default-500" />}
+            >
+              Resume
+            </Button>
+          </NavbarItem>
       </NavbarContent>
       <NavbarContent
         className="hidden lg:flex basis-1/5 sm:basis-full items-center"
@@ -94,38 +94,43 @@ export const Navbar = () => {
       </NavbarContent>
 
       <NavbarContent className="lg:hidden basis-1 pl-4" justify="end">
-        <ThemeSwitch />
-        <NavbarMenuToggle aria-label={isMenuOpen ? "Close menu" : "Open menu"} />
+        <NavbarItem>
+          <ThemeSwitch />
+        </NavbarItem>
+        <NavbarItem>
+          <NavbarMenuToggle aria-label={isMenuOpen ? "Close menu" : "Open menu"} />
+        </NavbarItem>
       </NavbarContent>
 
-      <NavbarMenu className="flex flex-col justify-between pb-10">
-        <div className="mx-4 mt-2 flex flex-col gap-4">
-          {siteConfig.navItems.map((item) => (
-            <NavbarItem key={item.href}>
-              <NextLink
-                className={clsx(
-                  linkStyles({ color: 'foreground' }),
-                  'data-[active=true]:text-primary text-xl data-[active=true]:font-medium'
-                )}
-                color="foreground"
-                href={item.href}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item.label}
-              </NextLink>
-            </NavbarItem>
-          ))}
+      <NavbarMenu className="flex flex-col gap-4 pt-6 pb-10">
+        {siteConfig.navMenuItems.map((item) => (
+          <NavbarMenuItem key={item.href} className="mx-4">
+            <NextLink
+              className={clsx(
+                linkStyles({ color: 'foreground' }),
+                'data-[active=true]:text-primary text-xl data-[active=true]:font-medium'
+              )}
+              color="foreground"
+              href={item.href}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {item.label}
+            </NextLink>
+          </NavbarMenuItem>
+        ))}
+        <NavbarMenuItem className="mx-4">
           <Button
             as={Link}
             isExternal
             href="/resume.pdf"
+            className="w-full"
             onPress={() => setIsMenuOpen(false)}
             endContent={<DownloadIcon size={16} className="text-default-500" />}
           >
             Resume
           </Button>
-        </div>
-        <NavbarItem className="flex gap-10 justify-center">
+        </NavbarMenuItem>
+        <NavbarMenuItem className="mt-auto flex gap-10 justify-center">
           <Link isExternal href={siteConfig.links.twitter} aria-label="X (Twitter)">
             <TwitterIcon size={32} className="text-default-500" />
           </Link>
@@ -135,7 +140,7 @@ export const Navbar = () => {
           <Link isExternal href={siteConfig.links.discord} aria-label="LinkedIn">
             <LinkedinIcon size={32} className="text-default-500" />
           </Link>
-        </NavbarItem>
+        </NavbarMenuItem>
       </NavbarMenu>
     </NextUINavbar>
   );

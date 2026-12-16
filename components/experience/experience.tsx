@@ -35,15 +35,14 @@ const Experience = () => {
         <div className="h-full relative">
           <h2
             ref={titleRef}
-            className={`hidden sm:block ${
-              stickyTitle ? 'sticky top-1/3' : ''
+            className={`block ${
+              stickyTitle ? 'sm:sticky sm:top-1/3' : ''
             } ${title()}`}
           >
             Work Experience
           </h2>
 
           {/* Mobile */}
-          <p aria-hidden="true" className={`${title()} sm:hidden block`}>Work Experience</p>
         </div>
         <div className="flex flex-col col-span-2">
           {experience.map((item, i) => (

@@ -21,7 +21,7 @@ const Contact = () => (
           color="foreground"
           className="rounded-2xl border border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 transition-colors p-5 flex flex-col items-start gap-1"
         >
-          <span className="text-sm text-neutral-500">{l.label}</span>
+          <span className="text-sm text-neutral-500 dark:text-neutral-400">{l.label}</span>
           <span className="font-semibold break-all">{l.value}</span>
         </Link>
       ))}

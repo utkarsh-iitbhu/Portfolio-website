@@ -129,8 +129,26 @@ const ProjectsBrowser = () => {
     if (cap) params.set('cap', cap);
     if (sort !== 'curated') params.set('sort', sort);
     const qs = params.toString();
-    window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
+    // Keep Next.js's own history state, or Back/Forward stops restoring the page.
+    window.history.replaceState(window.history.state, '', qs ? `?${qs}` : window.location.pathname);
   }, [q, type, cap, sort]);
+
+  // A link to plain /projects (navbar, home button) means "show everything": reset
+  // the filters so the view matches the address bar.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.('a');
+      if (link && link.getAttribute('href') === '/projects') {
+        setQ('');
+        setType('all');
+        setCap('');
+        setSort('curated');
+        setShowAllFoundations(false);
+      }
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 
   const capsById = useMemo(
     () => new Map(projects.map((p) => [p.id, projectCapabilities(p)])),
@@ -169,7 +187,7 @@ const ProjectsBrowser = () => {
         />
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by type">
-            <span className="text-xs uppercase tracking-wide text-neutral-500 w-20">Type</span>
+            <span className="text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 w-20">Type</span>
             {TYPES.map((t) => (
               <Pill key={t.key} active={type === t.key} onClick={() => setType(t.key)}>
                 {t.label}
@@ -177,7 +195,7 @@ const ProjectsBrowser = () => {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by capability">
-            <span className="text-xs uppercase tracking-wide text-neutral-500 w-20">Capability</span>
+            <span className="text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 w-20">Capability</span>
             <Pill active={cap === ''} onClick={() => setCap('')}>
               Any
             </Pill>
@@ -188,7 +206,7 @@ const ProjectsBrowser = () => {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Sort order">
-            <span className="text-xs uppercase tracking-wide text-neutral-500 w-20">Sort</span>
+            <span className="text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 w-20">Sort</span>
             {SORTS.map((s) => (
               <Pill key={s.key} active={sort === s.key} onClick={() => setSort(s.key)}>
                 {s.label}
@@ -226,7 +244,7 @@ const ProjectsBrowser = () => {
           <section key={s.key} className="flex flex-col gap-4 pt-6" aria-labelledby={`section-${s.key}`}>
             <div>
               <h2 id={`section-${s.key}`} className="text-xl lg:text-2xl font-semibold">
-                {s.heading} <span className="text-neutral-500 text-lg font-normal">({items.length})</span>
+                {s.heading} <span className="text-neutral-500 dark:text-neutral-400 text-lg font-normal">({items.length})</span>
               </h2>
               <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{s.blurb}</p>
             </div>

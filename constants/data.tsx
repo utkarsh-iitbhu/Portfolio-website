@@ -33,7 +33,7 @@ export const projects: ProjectItem[] = [
     description:
       'Records real-estate agents’ client conversations, transcribes them and turns them into insights synced to Quickbase and Kintone. Built the FastAPI and Celery backend, the transcription and insights pipeline, a Flutter app and a Next.js admin.',
     img: '/images/projects/aiscribe.svg',
-    label: 'client project',
+    label: 'private client work',
     category: 'client',
     stack: ['FastAPI', 'Celery', 'PostgreSQL + pgvector', 'Whisper', 'Gemini', 'Claude', 'Flutter', 'Next.js', 'AWS S3'],
     period: 'Jan 2026 – May 2026',
@@ -44,7 +44,7 @@ export const projects: ProjectItem[] = [
     description:
       'Reads tags from P&ID engineering drawings with vision-language models, sends uncertain tags to human review and maps the results into a graph. 96.5% F1 and under 8 seconds per document.',
     img: '/images/projects/docintel.svg',
-    label: 'client project',
+    label: 'private client work',
     category: 'client',
     stack: ['Gemini 2.0 Flash', 'Qwen3-VL', 'GPT-4 Vision', 'YOLOv11-OBB', 'Neo4j', 'FastAPI', 'Redis', 'Next.js'],
     period: 'Jan 2026 – Jun 2026',
@@ -67,7 +67,7 @@ export const projects: ProjectItem[] = [
     description:
       'Dealer dashboard for a plywood manufacturer: search and retrieval over products with inventory management, backed by a FastAPI service with audio processing and embedding-based search.',
     img: '/images/projects/alishan.svg',
-    label: 'client project',
+    label: 'private client work',
     category: 'client',
     stack: ['FastAPI', 'Embeddings', 'Audio processing', 'Next.js'],
     period: 'Jan 2026 – Apr 2026',
@@ -78,7 +78,7 @@ export const projects: ProjectItem[] = [
     description:
       'Built the whole astrology website and API: chart requests run as background pipelines with tracked runs, stages and events.',
     img: '/images/projects/zodiaq.svg',
-    label: 'client project',
+    label: 'private client work',
     category: 'client',
     stack: ['FastAPI', 'Celery', 'RabbitMQ', 'PostgreSQL'],
     period: 'Aug 2025 – Feb 2026',
@@ -89,7 +89,7 @@ export const projects: ProjectItem[] = [
     description:
       'Generation platform that writes character backstories with an LLM and renders consistent, high-resolution character images in batches, using local diffusion models with seed control and switchable external image services.',
     img: '/images/projects/xgen.svg',
-    label: 'client project',
+    label: 'private client work',
     category: 'client',
     stack: ['Gemini', 'Diffusion models', 'LCM scheduler', 'DALL-E 3', 'Stability AI', 'Pydantic'],
     period: 'Aug 2025 – Sep 2026',
@@ -100,7 +100,7 @@ export const projects: ProjectItem[] = [
     description:
       'Re-architected legacy Teradata BTEQ pipelines into dbt’s SQL and Jinja model, preserving business logic, environment-specific behaviour, file-based dependencies, data-watcher checks and scheduling.',
     img: '/images/projects/bteq.svg',
-    label: 'data engineering',
+    label: 'private client work',
     category: 'client',
     stack: ['dbt', 'Jinja', 'Teradata', 'BTEQ', 'SQL'],
     period: 'Oct 2025 – Nov 2025',
@@ -111,7 +111,7 @@ export const projects: ProjectItem[] = [
     description:
       'Extracts licensors, licensees, patents and addresses from patent licence agreements into a clean dataset, using LLM extraction, zero-shot classification and an OCR fallback chain.',
     img: '/images/projects/patents.svg',
-    label: 'research client',
+    label: 'private client work',
     category: 'client',
     stack: ['OpenAI', 'LangChain', 'Transformers', 'Tesseract OCR', 'pandas'],
     period: 'Oct 2024 – May 2025',
@@ -122,7 +122,7 @@ export const projects: ProjectItem[] = [
     description:
       'Links medical-device companies and products across FDA recalls, PMA and 510(k) filings and patents, scoring matches on embeddings, fuzzy text and device category.',
     img: '/images/projects/meddevices.svg',
-    label: 'research client',
+    label: 'private client work',
     category: 'client',
     stack: ['SentenceTransformers', 'Fuzzy matching', 'pandas', 'PyTorch'],
     period: 'Apr 2025 – May 2025',
@@ -133,7 +133,7 @@ export const projects: ProjectItem[] = [
     description:
       'Law-focused chat system with document upload. Built both the backend and the frontend.',
     img: '/images/projects/legaltech.svg',
-    label: 'client project',
+    label: 'private client work',
     category: 'client',
     stack: ['Node.js', 'Express', 'Next.js', 'Tailwind', 'shadcn/ui'],
     period: 'Feb 2025 – May 2025',
@@ -170,7 +170,7 @@ export const projects: ProjectItem[] = [
     description:
       'Turns plain-English audience descriptions into SQL: splits them into segments, tags each one, finds matching columns with similarity search and RAG, refines the picks and generates WHERE conditions behind a FastAPI service.',
     img: '/images/projects/text2sql.svg',
-    label: 'NL2SQL',
+    label: 'private repository',
     category: 'project',
     stack: ['OpenAI', 'Embeddings', 'RAG', 'FastAPI', 'Pydantic', 'SQL'],
     period: 'Mar 2025',
@@ -648,7 +648,8 @@ export const experience = [
       'Engineered the LangChain agent runtime running millions of LLM tokens a month with fail-closed cost guardrails; own architecture across a 4-service backend.',
       'Cut wrong AI replies 67% (12 to 4 per 100) with grounding and pre-send verification, and built an LLM evaluation harness that replays production conversations.',
       'Designed a 35-tool MCP server that lets an AI planner assign work over WhatsApp, Slack, Teams, Google Chat, email and voice.',
-      'Built the memory layer with Claude Haiku, lifting AI check-in adoption 21%; cut search latency 93% and CI time 67%.',
+      'Built the memory layer: Claude Haiku turns every conversation into summaries, commitments and blockers, lifting AI check-in adoption 21%.',
+      'Cut PostgreSQL search latency 93% (407 to 27 ms) and CI test time 67% (14.5 to 4.8 min).',
     ],
     startDate: 'Jun 2026',
     endDate: 'Present',
