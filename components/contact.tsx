@@ -6,7 +6,7 @@ const links = [
   { label: 'Email', value: 'utkarsh.bhuiit@gmail.com', href: 'mailto:utkarsh.bhuiit@gmail.com', external: false },
   { label: 'LinkedIn', value: 'utkarshkumarsahu', href: siteConfig.links.discord, external: true },
   { label: 'GitHub', value: 'utkarsh-iitbhu', href: siteConfig.links.github, external: true },
-  { label: 'Resume', value: 'Two-page PDF', href: '/resume.pdf', external: true },
+  { label: 'X (Twitter)', value: '@UtkarshKum73665', href: siteConfig.links.twitter, external: true },
 ];
 
 const Contact = () => (

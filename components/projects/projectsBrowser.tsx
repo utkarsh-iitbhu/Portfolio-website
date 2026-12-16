@@ -225,7 +225,7 @@ const ProjectsBrowser = () => {
         return (
           <section key={s.key} className="flex flex-col gap-4 pt-6" aria-labelledby={`section-${s.key}`}>
             <div>
-              <h2 id={`section-${s.key}`} className="text-2xl font-semibold">
+              <h2 id={`section-${s.key}`} className="text-xl lg:text-2xl font-semibold">
                 {s.heading} <span className="text-neutral-500 text-lg font-normal">({items.length})</span>
               </h2>
               <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{s.blurb}</p>

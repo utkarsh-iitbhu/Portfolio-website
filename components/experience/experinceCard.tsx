@@ -37,7 +37,7 @@ const ExperienceCard: React.FC<{ experience: Experience; isLast?: boolean }> = (
             />
             <div className="flex justify-between w-full gap-4">
               <div>
-                <h3 className="text-lg font-semibold">{experience.company}</h3>
+                <h3 className="text-base lg:text-lg font-semibold">{experience.company}</h3>
                 <p className="text-sm text-neutral-800 dark:text-neutral-200">
                   {experience.title}
                 </p>
@@ -48,7 +48,7 @@ const ExperienceCard: React.FC<{ experience: Experience; isLast?: boolean }> = (
             </div>
           </CardHeader>
           <CardBody className="flex flex-col gap-4">
-            <ul className="list-disc pl-5 space-y-2">
+            <ul className="list-disc pl-5 space-y-1.5 text-[0.95rem] leading-relaxed">
               {experience.points.map((p, i) => (
                 <li key={i}>{p}</li>
               ))}

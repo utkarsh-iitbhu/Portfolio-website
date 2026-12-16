@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Slightly smaller type on laptop and desktop screens; scales with the visitor's own font setting. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 93.75%;
+  }
+}

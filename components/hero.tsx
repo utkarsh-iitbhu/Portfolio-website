@@ -10,12 +10,12 @@ const Hero = () => {
       <div className="flex flex-col space-y-8 sm:w-3/4">
         <Image
           isZoomed
-          width={150}
+          width={120}
           alt="Utkarsh Kumar Sahu"
           src="/images/profile.jpeg"
         />
         <div className="flex flex-col">
-          <h1 className={title()}>Utkarsh Kumar Sahu</h1>
+          <h1 className={title({ class: 'text-4xl lg:text-[2.6rem]' })}>Utkarsh Kumar Sahu</h1>
           <p className={subtitle()}>Founding AI Engineer · IIT (BHU) Varanasi</p>
         </div>
         <div className="flex flex-col gap-4">
@@ -49,9 +49,9 @@ const Hero = () => {
         {stats.map((s) => (
           <div
             key={s.label}
-            className="rounded-2xl border border-neutral-300 dark:border-neutral-800 p-5"
+            className="rounded-2xl border border-neutral-300 dark:border-neutral-800 p-4"
           >
-            <p className="text-3xl sm:text-4xl font-bold">{s.value}</p>
+            <p className="text-2xl sm:text-3xl font-bold">{s.value}</p>
             <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
               {s.label}
             </p>

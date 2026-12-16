@@ -18,13 +18,13 @@ const SkillsMarquee = () => {
 
   return (
     <div aria-label="Tools I work with" role="region">
-      <Marquee speed={75} play={!reduced} pauseOnHover>
+      <Marquee speed={60} play={!reduced} pauseOnHover>
         {skills.map((skill) => (
           <div key={skill.id} className="flex justify-center items-center gap-2 mr-8">
-            <div className="bg-zinc-900 border border-zinc-700 rounded-2xl w-12 h-12 flex items-center justify-center">
-              <Image src={skill.img} alt="" width={28} height={28} radius="none" />
+            <div className="bg-zinc-900 border border-zinc-700 rounded-2xl w-10 h-10 flex items-center justify-center">
+              <Image src={skill.img} alt="" width={22} height={22} radius="none" />
             </div>
-            <span className="text-lg font-semibold">{skill.name}</span>
+            <span className="text-base font-semibold">{skill.name}</span>
           </div>
         ))}
       </Marquee>
