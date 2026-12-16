@@ -47,7 +47,7 @@ export const projects: ProjectItem[] = [
     label: 'client project',
     category: 'client',
     stack: ['Gemini 2.0 Flash', 'Qwen3-VL', 'GPT-4 Vision', 'YOLOv11-OBB', 'Neo4j', 'FastAPI', 'Redis', 'Next.js'],
-    period: 'Jan 2026',
+    period: 'Jan 2026 – Jun 2026',
   },
   {
     id: 3,
@@ -92,7 +92,7 @@ export const projects: ProjectItem[] = [
     label: 'client project',
     category: 'client',
     stack: ['Gemini', 'Diffusion models', 'LCM scheduler', 'DALL-E 3', 'Stability AI', 'Pydantic'],
-    period: 'Aug 2025',
+    period: 'Aug 2025 – Sep 2026',
   },
   {
     id: 6,
@@ -103,7 +103,7 @@ export const projects: ProjectItem[] = [
     label: 'data engineering',
     category: 'client',
     stack: ['dbt', 'Jinja', 'Teradata', 'BTEQ', 'SQL'],
-    period: 'Client project',
+    period: 'Oct 2025 – Nov 2025',
   },
   {
     id: 7,
@@ -136,18 +136,7 @@ export const projects: ProjectItem[] = [
     label: 'client project',
     category: 'client',
     stack: ['Node.js', 'Express', 'Next.js', 'Tailwind', 'shadcn/ui'],
-    period: 'Feb 2025',
-  },
-  {
-    id: 10,
-    title: 'PDF and image data extraction',
-    description:
-      'First freelance project: pulls structured data out of PDFs and images into validated CSV files with OCR and rule-based extraction.',
-    img: '/images/projects/pdfextract.svg',
-    label: 'freelance',
-    category: 'client',
-    stack: ['Python', 'OCR', 'Regex', 'pandas'],
-    period: 'Freelance',
+    period: 'Feb 2025 – May 2025',
   },
 
   // AI projects
@@ -279,7 +268,7 @@ export const projects: ProjectItem[] = [
     label: 'slides',
     category: 'project',
     stack: ['Seq2Seq', 'Deep Learning'],
-    period: 'Research',
+    period: 'May 2022 – Jun 2022 | Research',
   },
   {
     id: 21,
@@ -290,7 +279,7 @@ export const projects: ProjectItem[] = [
     label: 'video',
     category: 'project',
     stack: ['GPT-Neo', 'Transformers'],
-    period: 'Talk',
+    period: 'Aug 2021 | Talk',
   },
   {
     id: 22,
@@ -301,7 +290,7 @@ export const projects: ProjectItem[] = [
     label: 'video',
     category: 'project',
     stack: ['Python', 'Teaching'],
-    period: 'Talk',
+    period: 'Jan 2022 | Talk',
   },
   {
     id: 23,
@@ -312,7 +301,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'project',
     stack: ['NLP', 'Computer Vision'],
-    period: '2021 – 2022',
+    period: 'Jan 2022',
   },
   {
     id: 24,
@@ -323,7 +312,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'project',
     stack: ['React', 'Redux', 'Node.js', 'MongoDB'],
-    period: '2023',
+    period: 'Jul 2023',
   },
 
   // Foundations: practice and early projects
@@ -336,7 +325,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['RoBERTa', 'Transformers', 'Model API'],
-    period: '2024',
+    period: 'Oct 2024',
   },
   {
     id: 101,
@@ -347,7 +336,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['LLMs', 'Python'],
-    period: '2024',
+    period: 'Aug 2024 – Sep 2024',
   },
   {
     id: 102,
@@ -358,7 +347,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['MLflow', 'DVC', 'TensorFlow'],
-    period: '2024',
+    period: 'Jul 2024',
   },
   {
     id: 103,
@@ -369,7 +358,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Machine learning', 'CI/CD', 'AWS'],
-    period: '2024',
+    period: 'Nov 2024',
   },
   {
     id: 104,
@@ -380,7 +369,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Machine learning'],
-    period: '2024',
+    period: 'Nov 2024',
   },
   {
     id: 105,
@@ -391,7 +380,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Python', 'Packaging'],
-    period: '2024',
+    period: 'Nov 2024',
   },
   {
     id: 106,
@@ -402,7 +391,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['NLP'],
-    period: '2024',
+    period: 'Jun 2024',
   },
   {
     id: 107,
@@ -413,7 +402,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Python', 'Teaching'],
-    period: '2024',
+    period: 'Jan 2022',
   },
   {
     id: 108,
@@ -424,7 +413,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Computer vision', 'Deep learning'],
-    period: '2023',
+    period: 'Jan 2023',
   },
   {
     id: 109,
@@ -435,7 +424,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['YOLOv8'],
-    period: '2023',
+    period: 'Jan 2023',
   },
   {
     id: 110,
@@ -446,7 +435,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['YOLOv5'],
-    period: '2023',
+    period: 'Jan 2023',
   },
   {
     id: 111,
@@ -457,7 +446,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['LLMs', 'Transformers'],
-    period: '2023',
+    period: 'May 2023',
   },
   {
     id: 112,
@@ -468,7 +457,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['MLOps', 'Python'],
-    period: '2023',
+    period: 'Sep 2023',
   },
   {
     id: 113,
@@ -479,7 +468,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Python', 'Image analysis'],
-    period: '2023',
+    period: 'Jan 2023 – Dec 2023',
   },
   {
     id: 114,
@@ -490,7 +479,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['U-Net', 'Segmentation'],
-    period: '2022',
+    period: 'Jul 2022',
   },
   {
     id: 115,
@@ -501,7 +490,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['NLP'],
-    period: '2022',
+    period: 'Jul 2022',
   },
   {
     id: 116,
@@ -512,7 +501,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Recommender systems'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 117,
@@ -523,7 +512,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['CNN'],
-    period: '2021',
+    period: 'Jul 2021 – Aug 2021',
   },
   {
     id: 118,
@@ -534,7 +523,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['NLP'],
-    period: '2021',
+    period: 'Jul 2021 – Aug 2021',
   },
   {
     id: 119,
@@ -545,7 +534,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Deep learning'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 120,
@@ -556,7 +545,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Neural networks'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 121,
@@ -567,7 +556,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Neural networks'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 122,
@@ -578,7 +567,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['scikit-learn'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 123,
@@ -589,7 +578,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['scikit-learn'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 124,
@@ -600,7 +589,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['scikit-learn'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 125,
@@ -611,7 +600,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['scikit-learn'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 126,
@@ -622,7 +611,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['scikit-learn', 'EDA'],
-    period: '2021',
+    period: 'Aug 2021',
   },
   {
     id: 127,
@@ -633,7 +622,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['Python'],
-    period: 'Reference',
+    period: 'Aug 2024 – Apr 2026',
   },
   {
     id: 128,
@@ -644,7 +633,7 @@ export const projects: ProjectItem[] = [
     label: 'github',
     category: 'foundation',
     stack: ['C++', 'DSA'],
-    period: 'Reference',
+    period: 'Feb 2023',
   },
 ];
 

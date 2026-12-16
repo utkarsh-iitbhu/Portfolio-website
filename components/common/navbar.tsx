@@ -77,7 +77,7 @@ export const Navbar = () => {
           <Link isExternal href={siteConfig.links.github} aria-label="Github">
             <GithubIcon className="text-default-500" />
           </Link>
-          <Link isExternal href={siteConfig.links.discord} aria-label="Discord">
+          <Link isExternal href={siteConfig.links.discord} aria-label="LinkedIn">
             <LinkedinIcon className="text-default-500" />
           </Link>
           <ThemeSwitch />
@@ -120,7 +120,7 @@ export const Navbar = () => {
           <Link isExternal href={siteConfig.links.github} aria-label="Github">
             <GithubIcon size={32} className="text-default-500" />
           </Link>
-          <Link isExternal href={siteConfig.links.discord} aria-label="Discord">
+          <Link isExternal href={siteConfig.links.discord} aria-label="LinkedIn">
             <LinkedinIcon size={32} className="text-default-500" />
           </Link>
         </NavbarItem>

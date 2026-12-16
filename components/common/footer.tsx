@@ -32,7 +32,7 @@ const Footer = () => {
           ))}
         </ul>
         <p className="flex items-center text-sm">
-          © {new Date().getFullYear()} Utkarsh Kumar Sahu | Built with{' '}
+          © {Math.max(2027, new Date().getFullYear())} Utkarsh Kumar Sahu | Built with{' '}
           <HeartFilledIcon color="#e4e4e7" size={20} />
         </p>
       </div>
